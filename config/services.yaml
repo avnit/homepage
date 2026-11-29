@@ -2,6 +2,7 @@
 - Hypervisor:
     - pve:
         icon: proxmox.svg
+        description: 192.168.0.45
         href: https://192.168.0.45:8006/#v1:0:=node%2Fpve
         siteMonitor: https://192.168.0.45:8006
         widget:
@@ -10,9 +11,21 @@
           username: "{{HOMEPAGE_VAR_PROXMOX_USER}}"
           password: "{{HOMEPAGE_VAR_PROXMOX_API_KEY}}"
           node: pve
+    - pve3:
+        icon: proxmox.svg
+        description: 192.168.0.151
+        href: https://192.168.0.151:8006/#v1:0:=node%2Fpve3
+        siteMonitor: https://192.168.0.151:8006
+        widget:
+          type: proxmox
+          url: "{{HOMEPAGE_VAR_PROXMOX_URL}}"
+          username: "{{HOMEPAGE_VAR_PROXMOX_USER}}"
+          password: "{{HOMEPAGE_VAR_PROXMOX_API_KEY}}"
+          node: pve3
     - pve4:
         icon: proxmox.svg
-        href: https://192.168.0.45:8006/#v1:0:=node%2Fpve4
+        description: 192.168.0.88
+        href: https://192.168.0.88:8006/#v1:0:=node%2Fpve4
         siteMonitor: https://192.168.0.88:8006
         widget:
           type: proxmox
@@ -22,7 +35,8 @@
           node: pve4
     - pve6:
         icon: proxmox.svg
-        href: https://192.168.0.45:8006/#v1:0:=node%2Fpve6
+        description: 192.168.0.192
+        href: https://192.168.0.192:8006/#v1:0:=node%2Fpve6
         siteMonitor: https://192.168.0.192:8006
         widget:
           type: proxmox
@@ -32,7 +46,8 @@
           node: pve6
     - pve7:
         icon: proxmox.svg
-        href: https://192.168.0.45:8006/#v1:0:=node%2Fpve7
+        description: 192.168.0.160
+        href: https://192.168.0.160:8006/#v1:0:=node%2Fpve7
         siteMonitor: https://192.168.0.160:8006
         widget:
           type: proxmox
@@ -40,24 +55,7 @@
           username: "{{HOMEPAGE_VAR_PROXMOX_USER}}"
           password: "{{HOMEPAGE_VAR_PROXMOX_API_KEY}}"
           node: pve7
-    - pve-backup:
-        icon: proxmox.svg
-        href: https://192.168.0.45:8006/#v1:0:=node%2Fpve-backup
-        widget:
-          type: proxmox
-          url: "{{HOMEPAGE_VAR_PROXMOX_URL}}"
-          username: "{{HOMEPAGE_VAR_PROXMOX_USER}}"
-          password: "{{HOMEPAGE_VAR_PROXMOX_API_KEY}}"
-          node: pve-backup
-    - pve2:
-        icon: proxmox.svg
-        href: https://192.168.0.45:8006/#v1:0:=node%2Fpve2
-        widget:
-          type: proxmox
-          url: "{{HOMEPAGE_VAR_PROXMOX_URL}}"
-          username: "{{HOMEPAGE_VAR_PROXMOX_USER}}"
-          password: "{{HOMEPAGE_VAR_PROXMOX_API_KEY}}"
-          node: pve2
+
 - DNS:
     - cloudflare:
         icon: cloudflare.svg
@@ -69,42 +67,6 @@
           accountid: "{{HOMEPAGE_VAR_CLOUDFLARE_ACCOUNT_ID}}"
           key: "{{HOMEPAGE_VAR_CLOUDFLARE_API_KEY}}"
           tunnelid: "{{HOMEPAGE_VAR_CLOUDFLARE_TUNNEL_ID}}"
-          cache: 300000
-          refreshInterval: 60000
-    - Pi-Hole1:
-        icon: pi-hole.svg
-        href: "{{HOMEPAGE_VAR_PIHOLE_URL_1}}/admin"
-        description: orange-pi-hole
-        siteMonitor: "{{HOMEPAGE_VAR_PIHOLE_URL_1}}/admin"
-        widget:
-          type: pihole
-          url: "{{HOMEPAGE_VAR_PIHOLE_URL_1}}"
-          key: "{{HOMEPAGE_VAR_PIHOLE_API_KEY_1}}"
-          version: 6
-          cache: 300000
-          refreshInterval: 60000
-    - Pi-Hole2:
-        icon: pi-hole.svg
-        href: "{{HOMEPAGE_VAR_PIHOLE_URL_2}}/admin"
-        siteMonitor: "{{HOMEPAGE_VAR_PIHOLE_URL_2}}/admin"
-        description: proxmox-lxc-128
-        widget:
-          type: pihole
-          url: "{{HOMEPAGE_VAR_PIHOLE_URL_2}}"
-          key: "{{HOMEPAGE_VAR_PIHOLE_API_KEY_2}}"
-          version: 6
-          cache: 300000
-          refreshInterval: 60000
-    - Pi-Hole3:
-        icon: pi-hole.svg
-        href: "{{HOMEPAGE_VAR_PIHOLE_URL_3}}/admin"
-        siteMonitor: "{{HOMEPAGE_VAR_PIHOLE_URL_3}}/admin"
-        description: pve-3-pihole-unbound
-        widget:
-          type: pihole
-          url: "{{HOMEPAGE_VAR_PIHOLE_URL_3}}"
-          key: "{{HOMEPAGE_VAR_PIHOLE_API_KEY_3}}"
-          version: 6
           cache: 300000
           refreshInterval: 60000
     - Tailscale:
@@ -125,9 +87,9 @@
         siteMonitor: https://unraid.asbblog.com/login
         icon: unraid
     - Synology:
-        href: https://192-168-68-80.abambah.direct.quickconnect.to:5001/#/signin/
-        description: synology
-        siteMonitor: https://192-168-68-80.abambah.direct.quickconnect.to:5001/#/signin/
+        href: https://192.168.0.87:5001
+        description: 192.168.0.87
+        siteMonitor: https://192.168.0.87:5001
         icon: si-synology
     - TrueNas:
         href: "{{HOMEPAGE_VAR_TRUENAS_URL}}"
@@ -137,6 +99,7 @@
         widget:
           type: truenas
           url: "{{HOMEPAGE_VAR_TRUENAS_URL}}"
+          version: 2 # TrueNAS 25.04+ uses the websocket API
           key: "{{HOMEPAGE_VAR_TRUENAS_PASSWORD}}"
           cache: 300000
           refreshInterval: 60000
@@ -170,7 +133,7 @@
             - type: ical
               name: Coursera
               color: zinc
-              url: http://www.coursera.org/api/learnerCalendars.v1/46974119/uRHz9JWGSM2swl2Uux8vHg.ics
+              url: https://www.coursera.org/api/rest/v1/learnercalendars/46974119/uRHz9JWGSM2swl2Uux8vHg
               params:
                 showName: true
 - Monitoring:
@@ -181,44 +144,38 @@
         widget:
           type: unifi
           url: "{{HOMEPAGE_VAR_UNIFI_URL}}"
-          username: "{{HOMEPAGE_VAR_UNIFI_USER}}"
-          password: "{{HOMEPAGE_VAR_UNIFI_PASSWORD}}"
+          # API key: UniFi Network > Settings > Control Plane > Integrations
+          key: "{{HOMEPAGE_VAR_UNIFI_API_KEY}}"
+          fields: ["uptime", "wan", "lan_users", "wlan_users"]
     - Portainer:
         icon: portainer.svg
         href: "{{HOMEPAGE_VAR_PORTAINER_URL}}"
         siteMonitor: "{{HOMEPAGE_VAR_PORTAINER_URL}}"
-    - Grafana:
-        icon: grafana.svg
-        href: "{{HOMEPAGE_VAR_GRAFANA_URL}}"
-        siteMonitor: "{{HOMEPAGE_VAR_GRAFANA_URL}}"
-    - Speedtest:
-        icon: speedtest-tracker.svg
-        href: "{{HOMEPAGE_VAR_SPEEDTEST_URL}}"
-        widget:
-          type: speedtest
-          url: "{{HOMEPAGE_VAR_SPEEDTEST_URL}}"
+    # Grafana and Speedtest tiles come from Docker labels (this host and Unraid).
 - Automation:
-    - Home-Assistant:
+    - Home Assistant:
         icon: home-assistant.svg
-        href: http://192.168.0.154:8123
-        siteMonitor: http://192.168.0.154:8123
-    - Home-Assistant-PVE2:
-        icon: home-assistant.svg
-        href: "{{HOMEPAGE_VAR_HOME_ASSISTANT_URL_2}}"
-        siteMonitor: "{{HOMEPAGE_VAR_HOME_ASSISTANT_URL_2}}"
+        description: 192.168.0.217
+        href: "{{HOMEPAGE_VAR_HOME_ASSISTANT_URL}}"
+        siteMonitor: "{{HOMEPAGE_VAR_HOME_ASSISTANT_URL}}"
         widget:
           type: homeassistant
-          url: "{{HOMEPAGE_VAR_HOME_ASSISTANT_URL_2}}"
+          url: "{{HOMEPAGE_VAR_HOME_ASSISTANT_URL}}"
           key: "{{HOMEPAGE_VAR_HOME_ASSISTANT_API_KEY}}"
     - CasaOS:
         icon: casaos.svg
-        href: http://192.168.0.206
+        description: 192.168.0.185
+        href: http://192.168.0.185:81
+        siteMonitor: http://192.168.0.185:81
     - n8n:
         icon: n8n.svg
         href: "{{HOMEPAGE_VAR_N8N_URL}}"
         siteMonitor: "{{HOMEPAGE_VAR_N8N_URL}}"
     - Caddy:
         icon: caddy.svg
+        description: 192.168.0.17:12080
+        href: http://192.168.0.17:12080
+        siteMonitor: http://192.168.0.17:12080
         widget:
           type: caddy
           url: "{{HOMEPAGE_VAR_CADDY_ADMIN_URL}}"
@@ -238,9 +195,18 @@
         icon: immich.svg
         href: "{{HOMEPAGE_VAR_IMMICH_URL}}"
         siteMonitor: "{{HOMEPAGE_VAR_IMMICH_URL}}"
+        widget:
+          type: immich
+          url: "{{HOMEPAGE_VAR_IMMICH_URL}}"
+          key: "{{HOMEPAGE_VAR_IMMICH_API_KEY}}"
+          version: 2
     - Plex:
         icon: plex.svg
         href: "{{HOMEPAGE_VAR_PLEX_URL}}"
+        widget:
+          type: plex
+          url: "{{HOMEPAGE_VAR_PLEX_URL}}"
+          key: "{{HOMEPAGE_VAR_PLEX_API_TOKEN}}"
     - HDHomeRun:
         icon: hdhomerun.svg
         href: "{{HOMEPAGE_VAR_HDHOMERUN_URL}}"
@@ -281,3 +247,196 @@
     - Calibre-web:
         icon: calibre-web.svg
         href: "{{HOMEPAGE_VAR_CALIBRE_URL}}"
+- Unraid Media:
+    - Plex-Media-Server:
+        icon: plex-media-server.svg
+        href: http://192.168.0.95:32400/web
+        server: unraid-docker
+        container: Plex-Media-Server
+    - Plex-Auto-Languages:
+        icon: plex-auto-languages.svg
+        server: unraid-docker
+        container: Plex-Auto-Languages
+    - JellyHub:
+        icon: jellyhub.svg
+        href: http://192.168.0.95:3017
+        server: unraid-docker
+        container: JellyHub
+    - tvheadend:
+        icon: tvheadend.svg
+        server: unraid-docker
+        container: tvheadend
+    - tvh-iptv-config:
+        icon: tvh-iptv-config.svg
+        server: unraid-docker
+        container: tvh-iptv-config
+    - unmanic:
+        icon: unmanic.svg
+        server: unraid-docker
+        container: unmanic
+    - MakeMKV:
+        icon: makemkv.svg
+        href: http://192.168.0.95:7806
+        server: unraid-docker
+        container: MakeMKV
+    - HandBrake:
+        icon: handbrake.svg
+        href: http://192.168.0.95:7803
+        server: unraid-docker
+        container: HandBrake
+    - MyMediaForAlexa:
+        icon: mymediaforalexa.svg
+        server: unraid-docker
+        container: MyMediaForAlexa
+    - MediaRoulette:
+        icon: mediaroulette.svg
+        server: unraid-docker
+        container: MediaRoulette
+    - music-assistant:
+        icon: music-assistant.svg
+        server: unraid-docker
+        container: music-assistant
+- Unraid Home Automation:
+    - hass-unraid:
+        icon: hass-unraid.svg
+        server: unraid-docker
+        container: hass-unraid
+    - ha-fusion:
+        icon: ha-fusion.svg
+        href: http://192.168.0.95:5059
+        server: unraid-docker
+        container: ha-fusion
+    - home-assistant-matter-hub:
+        icon: home-assistant-matter-hub.svg
+        server: unraid-docker
+        container: home-assistant-matter-hub
+    - wyoming-whisper:
+        icon: wyoming-whisper.svg
+        href: http://192.168.0.95:10300
+        server: unraid-docker
+        container: wyoming-whisper
+    - wyoming-piper:
+        icon: wyoming-piper.svg
+        href: http://192.168.0.95:10200
+        server: unraid-docker
+        container: wyoming-piper
+    - wyoming-openwakeword:
+        icon: wyoming-openwakeword.svg
+        href: http://192.168.0.95:10400
+        server: unraid-docker
+        container: wyoming-openwakeword
+- Unraid Monitoring:
+    - prometheus:
+        icon: prometheus.svg
+        href: http://192.168.0.95:9091
+        server: unraid-docker
+        container: prometheus
+    - alertmanager:
+        icon: alertmanager.svg
+        href: http://192.168.0.95:9093
+        server: unraid-docker
+        container: alertmanager
+    - cadvisor:
+        icon: cadvisor.svg
+        href: http://192.168.0.95:9095
+        server: unraid-docker
+        container: cadvisor
+    - snmp_exporter:
+        icon: snmp_exporter.svg
+        href: http://192.168.0.95:9116
+        server: unraid-docker
+        container: snmp_exporter
+    - Influxdb:
+        icon: influxdb.svg
+        href: http://192.168.0.95:8083
+        server: unraid-docker
+        container: Influxdb
+    - DiskSpeed:
+        icon: diskspeed.svg
+        href: http://192.168.0.95:18888
+        server: unraid-docker
+        container: DiskSpeed
+- Unraid Tools:
+    - AutoGPT:
+        icon: autogpt.svg
+        href: http://192.168.0.95:3090
+        server: unraid-docker
+        container: AutoGPT
+    - Cloudflare:
+        icon: cloudflare.svg
+        server: unraid-docker
+        container: Cloudflare
+    - Czkawka:
+        icon: czkawka.svg
+        href: http://192.168.0.95:7821
+        server: unraid-docker
+        container: Czkawka
+    - Docker-WebUI:
+        icon: docker-webui.svg
+        server: unraid-docker
+        container: Docker-WebUI
+    - Jellyfin:
+        icon: jellyfin.svg
+        server: unraid-docker
+        container: Jellyfin
+    - OpenThreadBorderRouter-HA:
+        icon: openthreadborderrouter-ha.svg
+        server: unraid-docker
+        container: OpenThreadBorderRouter-HA
+    - Unraid-Cloudflared-Tunnel:
+        icon: unraid-cloudflared-tunnel.svg
+        server: unraid-docker
+        container: Unraid-Cloudflared-Tunnel
+    - a-eye:
+        icon: a-eye.svg
+        href: http://192.168.0.95:18001
+        server: unraid-docker
+        container: a-eye
+    - binhex-minecraftserver:
+        icon: binhex-minecraftserver.svg
+        href: http://192.168.0.95:8222
+        server: unraid-docker
+        container: binhex-minecraftserver
+    - bitwarden-secure-sync:
+        icon: bitwarden-secure-sync.svg
+        server: unraid-docker
+        container: bitwarden-secure-sync
+    - duplicati:
+        icon: duplicati.svg
+        server: unraid-docker
+        container: duplicati
+    - fail2ban:
+        icon: fail2ban.svg
+        server: unraid-docker
+        container: fail2ban
+    - github-backup:
+        icon: github-backup.svg
+        server: unraid-docker
+        container: github-backup
+    - icloud:
+        icon: icloud.svg
+        server: unraid-docker
+        container: icloud
+    - ollama-webui:
+        icon: ollama-webui.svg
+        href: http://192.168.0.95:8087
+        server: unraid-docker
+        container: ollama-webui
+    - syncthing:
+        icon: syncthing.svg
+        href: http://192.168.0.95:8384
+        server: unraid-docker
+        container: syncthing
+    - telegraf:
+        icon: telegraf.svg
+        server: unraid-docker
+        container: telegraf
+    - unraid-mcp:
+        icon: unraid-mcp.svg
+        server: unraid-docker
+        container: unraid-mcp
+    - vaultwarden:
+        icon: vaultwarden.svg
+        href: http://192.168.0.95:4743
+        server: unraid-docker
+        container: vaultwarden

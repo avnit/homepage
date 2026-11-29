@@ -1,74 +1,112 @@
 ---
 # https://gethomepage.dev/configs/settings
-title: ASB Solutions Home Page
+# Tuned for an always-on homelab display (2026-11-26, homepage v2.8.0).
+title: ASB Homelab
+description: ASB Solutions homelab dashboard
 startUrl: https://homepage2.asbblog.com
-headerStyle: clean
-hideErrors: true
-bookmarksStyle: icons
-fullWidth: true
 language: en
 locale: en
+
+# --- Look -------------------------------------------------------------------
 theme: dark
-color: violet
+color: slate
+# v2.8.0 styles: thin borders instead of drop shadows, heavier widget values,
+# and IBM Plex Mono for numbers so stats line up in columns at a glance.
+cardStyle: hairline
+blockStyle: refined
+font: plexData
+headerStyle: boxedWidgets
 iconStyle: theme
+cardBlur: md
+useEqualHeights: true
+fullWidth: true
+# The page background (gradient + grid) is drawn in custom.css.
+statusStyle: dot
+bookmarksStyle: icons
+hideVersion: true
+hideErrors: true
+showStats: false
+disableCollapse: true
+logLevel: info
 
-# Background configuration
-background:
-  image: https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2073&auto=format&fit=crop
-  opacity: 30
-  blur: sm
-  saturate: 100
-  brightness: 90
-
-
-# Performance optimizations
-statusStyle: dot  # Lighter than "full" status style
-disableCollapse: true  # Reduces re-renders
-logLevel: debug
-
-
+# --- Layout (top to bottom) -----------------------------------------------------
+# Core infrastructure first, media in the middle, Unraid inventory at the end.
 layout:
-  Dashboard:
-    header: true
+  Hypervisor:
     style: row
-    columns: 4
-  Media:
-    header: true
+    columns: 6
+    icon: mdi-server-network
+  DNS:
     style: row
-    columns: 4
-  Arr Apps:
-    header: true
-    style: row
-    columns: 4
-  Downloads:
-    header: true
-    style: row
-    columns: 4
+    columns: 5
+    icon: mdi-dns
   Monitoring:
-    header: true
     style: row
     columns: 4
+    icon: mdi-chart-box-outline
+  Storage-Server:
+    style: row
+    columns: 3
+    icon: mdi-harddisk
+  Automation:
+    style: row
+    columns: 5
+    icon: mdi-robot-outline
+  Media:
+    style: row
+    columns: 4
+    icon: mdi-play-box-multiple-outline
+  Media2:
+    style: row
+    columns: 5
+    icon: mdi-filmstrip-box-multiple
+  Arr Apps:
+    style: row
+    columns: 5
+    icon: mdi-radar
+  Downloads:
+    style: row
+    columns: 6
+    icon: mdi-download-network-outline
+  Dashboard:
+    style: row
+    columns: 3
+    icon: mdi-view-dashboard-outline
   Security:
-    header: true
     style: row
-    columns: 4
+    columns: 3
+    icon: mdi-shield-lock-outline
   Remote Access:
-    header: true
     style: row
-    columns: 4
+    columns: 3
+    icon: mdi-remote-desktop
   Infrastructure:
-    header: true
     style: row
-    columns: 4
+    columns: 2
+    icon: mdi-lan
+  AI:
+    icon: mdi-brain
+  Tools:
+    icon: mdi-toolbox-outline
+  Business:
+    icon: mdi-briefcase-outline
+  Other:
+    icon: mdi-calendar-month-outline
+  Unraid Media:
+    icon: mdi-television-play
+  Unraid Home Automation:
+    icon: mdi-home-automation
+  Unraid Monitoring:
+    icon: mdi-monitor-eye
+  Unraid Tools:
+    icon: mdi-tools
+
 quicklaunch:
-  searchDescriptions: false  # Faster search
+  searchDescriptions: true
   hideInternetSearch: true
   hideVisitURL: true
-
-hideVersion: true
-showStats: true  # Disable stats to reduce API calls
 
 providers:
   openweathermap: openweathermapapikey
   weatherapi: weatherapiapikey
-  finnhub: cvjjgu9r01qlscpcir7gcvjjgu9r01qlscpcir80
+  finnhub: "{{HOMEPAGE_VAR_FINNHUB_KEY}}"

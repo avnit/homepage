@@ -1,78 +1,218 @@
-/* Custom CSS for Homepage Dashboard */
-/* Author: ASB Solutions */
-
 /* =====================================================
-   GLOBAL STYLES
+   ASB Homelab dashboard theme (homepage v2.8.0)
+   Rewritten 2026-11-26 for an always-on wall display:
+   deep slate background, hairline glass cards, cyan accent,
+   readable group headers, calm motion. Pairs with
+   settings.yaml: theme dark, color slate, cardStyle hairline,
+   blockStyle refined, font plexData.
    ===================================================== */
 
-/* Smooth scrolling for the entire page */
+:root {
+    --hl-bg-0: #070b14;
+    --hl-bg-1: #0c1322;
+    --hl-accent: #22d3ee;      /* cyan */
+    --hl-accent-2: #818cf8;    /* indigo */
+    --hl-ok: #34d399;
+    --hl-warn: #fbbf24;
+    --hl-bad: #f87171;
+    --hl-line: rgba(148, 163, 184, 0.12);
+    --hl-line-strong: rgba(148, 163, 184, 0.24);
+    --hl-card: rgba(15, 23, 42, 0.55);
+    --hl-card-hover: rgba(30, 41, 59, 0.65);
+}
+
+/* -------- Page background: gradient glow + faint grid -------- */
 html {
     scroll-behavior: smooth;
+    background: var(--hl-bg-0);
 }
 
-/* Custom glassmorphism effect for cards */
-.service-card,
-.widget-container {
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+body {
+    background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(34, 211, 238, 0.10), transparent 60%),
+        radial-gradient(1000px 600px at 95% 0%, rgba(129, 140, 248, 0.10), transparent 60%),
+        radial-gradient(900px 500px at 50% 110%, rgba(52, 211, 153, 0.06), transparent 60%),
+        linear-gradient(180deg, var(--hl-bg-1), var(--hl-bg-0)) fixed !important;
+    background-attachment: fixed !important;
 }
 
-/* =====================================================
-   SERVICE CARDS
-   ===================================================== */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+        linear-gradient(var(--hl-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--hl-line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at 50% 0%, black 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at 50% 0%, black 30%, transparent 75%);
+    opacity: 0.35;
+}
 
-/* Enhance service card hover effects */
+#page_wrapper, #inner_wrapper {
+    position: relative;
+    z-index: 1;
+}
+
+/* -------- Header widget bar -------- */
+#information-widgets {
+    margin: 1rem 1.5rem 0.25rem;
+    padding: 0.75rem 1rem;
+    border-radius: 14px;
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid var(--hl-line);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+.information-widget-label {
+    color: rgb(148 163 184);
+    letter-spacing: 0.02em;
+}
+
+/* -------- Group headers -------- */
+.service-group-name,
+.bookmark-group-name {
+    font-size: 0.8rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgb(203 213 225) !important;
+}
+
+.services-group > div > button,
+.services-group h2 {
+    position: relative;
+}
+
+.services-group:not(.subgroup) > div > button::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    margin-left: 0.85rem;
+    background: linear-gradient(90deg, var(--hl-line-strong), transparent);
+}
+
+.service-group-icon {
+    color: var(--hl-accent);
+    opacity: 0.9;
+}
+
+/* -------- Service cards -------- */
+.service-card {
+    background: var(--hl-card) !important;
+    border-radius: 12px !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
 .service-card:hover {
-    transform: translateY(-3px) scale(1.02);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    background: var(--hl-card-hover) !important;
+    transform: translateY(-2px);
+    box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.35),
+        0 0 0 1px rgba(34, 211, 238, 0.18);
 }
 
-/* Service icon glow effect on hover */
-.service-card:hover img,
-.service-card:hover svg {
-    filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.5));
-    transition: filter 0.3s ease;
+/* thin accent line along the top of each card */
+.service-card::before {
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.35), transparent);
+    opacity: 0;
+    transition: opacity 0.2s ease;
 }
 
-/* =====================================================
-   BOOKMARKS
-   ===================================================== */
+.service-card:hover::before {
+    opacity: 1;
+}
 
-/* Bookmark hover animation */
-.bookmark-icon:hover {
-    transform: scale(1.1);
+.service-name {
+    font-weight: 650;
+    letter-spacing: 0.01em;
+}
+
+.service-description {
+    color: rgb(148 163 184) !important;
+}
+
+.service-icon img,
+.service-icon svg {
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+}
+
+/* Widget value blocks: crisp, aligned numbers */
+.service-card .service-block {
+    background: rgba(2, 6, 23, 0.45) !important;
+    border-radius: 8px !important;
+}
+
+.service-card [class*="font-thin"],
+.service-card .service-block > div:first-child {
+    font-variant-numeric: tabular-nums;
+}
+
+/* -------- Status dots -------- */
+.service-site-monitor,
+.service-ping,
+.service-container-stats {
+    filter: saturate(1.2);
+}
+
+@keyframes hl-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55); }
+    50%      { box-shadow: 0 0 0 5px rgba(52, 211, 153, 0); }
+}
+
+.service-site-monitor .bg-emerald-500,
+.service-ping .bg-emerald-500,
+.service-container-stats .bg-emerald-500,
+.service-site-monitor [class*="bg-green"],
+.service-ping [class*="bg-green"] {
+    animation: hl-pulse 2.6s ease-in-out infinite;
+}
+
+/* -------- Bookmarks -------- */
+.bookmark-icon {
+    position: relative;
     transition: transform 0.2s ease;
 }
 
-/* Custom Tooltip */
-.bookmark-icon {
-    position: relative;
-    /* Ensure tooltip positioning context */
+.bookmark-icon:hover {
+    transform: translateY(-2px);
 }
 
+/* Tooltip used by custom.js */
 .custom-tooltip {
     visibility: hidden;
     width: max-content;
-    max-width: 200px;
-    background: rgba(17, 24, 39, 0.95);
+    max-width: 220px;
+    background: rgba(2, 6, 23, 0.95);
     backdrop-filter: blur(10px);
-    color: #fff;
+    color: #e2e8f0;
     text-align: center;
     border-radius: 8px;
-    padding: 8px 12px;
+    padding: 6px 10px;
     position: absolute;
     z-index: 100;
     bottom: 120%;
     left: 50%;
-    transform: translateX(-50%) translateY(10px);
+    transform: translateX(-50%) translateY(6px);
     opacity: 0;
-    transition: opacity 0.3s, transform 0.3s;
+    transition: opacity 0.2s, transform 0.2s;
     pointer-events: none;
     font-size: 12px;
     font-weight: 500;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--hl-line-strong);
     white-space: normal;
     line-height: 1.4;
 }
@@ -83,7 +223,6 @@ html {
     transform: translateX(-50%) translateY(0);
 }
 
-/* Tooltip Arrow */
 .custom-tooltip::after {
     content: "";
     position: absolute;
@@ -92,149 +231,70 @@ html {
     margin-left: -6px;
     border-width: 6px;
     border-style: solid;
-    border-color: rgba(17, 24, 39, 0.95) transparent transparent transparent;
+    border-color: rgba(2, 6, 23, 0.95) transparent transparent transparent;
 }
 
-/* =====================================================
-   WIDGETS
-   ===================================================== */
-
-/* Resource widget progress bars with gradient */
-.resource-bar {
-    background: linear-gradient(90deg, #06b6d4, #3b82f6, #8b5cf6);
-    border-radius: 4px;
+/* -------- Info widgets -------- */
+.resource-bar,
+.progress-fill {
+    background: linear-gradient(90deg, var(--hl-accent), var(--hl-accent-2)) !important;
+    border-radius: 999px;
 }
 
-/* Stock widget styling */
-.stock-up {
-    color: #22c55e !important;
-    text-shadow: 0 0 10px rgba(34, 197, 94, 0.3);
+.progress-bar {
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.15);
+    overflow: hidden;
 }
 
-.stock-down {
-    color: #ef4444 !important;
-    text-shadow: 0 0 10px rgba(239, 68, 68, 0.3);
+.progress-fill {
+    height: 100%;
 }
 
-/* =====================================================
-   HEADER & NAVIGATION
-   ===================================================== */
+.stock-up   { color: var(--hl-ok) !important; }
+.stock-down { color: var(--hl-bad) !important; }
 
-/* Subtle header animation */
-.header-title {
-    background: linear-gradient(135deg, #06b6d4, #3b82f6, #8b5cf6);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    animation: gradient-shift 3s ease infinite;
-}
-
-@keyframes gradient-shift {
-
-    0%,
-    100% {
-        background-position: 0% 50%;
-    }
-
-    50% {
-        background-position: 100% 50%;
-    }
-}
-
-/* =====================================================
-   STATUS INDICATORS
-   ===================================================== */
-
-/* Pulsing status dot for online services */
-.status-online {
-    animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-    0% {
-        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
-    }
-
-    70% {
-        box-shadow: 0 0 0 10px rgba(34, 197, 94, 0);
-    }
-
-    100% {
-        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
-    }
-}
-
-/* =====================================================
-   SCROLLBAR STYLING
-   ===================================================== */
-
-/* Custom scrollbar for WebKit browsers */
-::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-}
-
-::-webkit-scrollbar-track {
-    background: rgba(0, 0, 0, 0.2);
-    border-radius: 4px;
-}
-
+/* -------- Scrollbar -------- */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, #06b6d4, #8b5cf6);
-    border-radius: 4px;
+    background: rgba(148, 163, 184, 0.22);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.38); background-clip: padding-box; }
+* { scrollbar-width: thin; scrollbar-color: rgba(148, 163, 184, 0.25) transparent; }
+
+/* -------- Big screens (wall display) -------- */
+@media (min-width: 2200px) {
+    html { font-size: 17px; }
 }
 
-::-webkit-scrollbar-thumb:hover {
-    background: linear-gradient(180deg, #22d3ee, #a78bfa);
+@media (min-width: 3000px) {
+    html { font-size: 19px; }
 }
 
-/* =====================================================
-   DARK MODE ENHANCEMENTS
-   ===================================================== */
-
-/* Enhanced dark mode shadows */
-.dark .service-card {
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+/* -------- Small screens -------- */
+@media (max-width: 640px) {
+    #information-widgets { margin: 0.5rem; padding: 0.5rem; }
+    .service-card:hover { transform: none; }
 }
 
-/* Subtle border glow for cards in dark mode */
-.dark .service-card {
-    border: 1px solid rgba(255, 255, 255, 0.05);
+/* -------- Page load + reduced motion -------- */
+@keyframes hl-fade-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
-.dark .service-card:hover {
-    border: 1px solid rgba(34, 211, 238, 0.3);
-}
+.services-group { animation: hl-fade-in 0.4s ease both; }
 
-/* =====================================================
-   RESPONSIVE ADJUSTMENTS
-   ===================================================== */
-
-/* Mobile optimizations */
-@media (max-width: 768px) {
-    .service-card:hover {
-        transform: none;
-    }
-}
-
-/* =====================================================
-   LOADING & TRANSITIONS
-   ===================================================== */
-
-/* Fade in animation for page load */
-.page-content {
-    animation: fadeIn 0.5s ease-out;
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
     }
 }
 
